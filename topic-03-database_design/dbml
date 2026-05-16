@@ -8,12 +8,12 @@
 //     інструменті — dbdiagram.io, draw.io, Lucidchart тощо.
 //
 //  2. Додайте зображення вашої фінальної ER-діаграми (можна вставити як посилання на зображення в інтернеті та обов'язково закомітити файл з діаграмою в репозиторій).
+//     https://dbdiagram.io/d/6a08630a697f99c1678c5531
+//  3. Кожен учасник команди підписує таблиці, які він створював:
 //
-//  2. Кожен учасник команди підписує таблиці, які він створював:
-//
-//     [Ім'я] — назви таблиць через кому
-//     [Ім'я] — назви таблиць через кому
-//     [Ім'я] — назви таблиць через кому
+//     [Владислав Хоронжук] — Memberships, Members
+//     [Чурей Іван] — Attendance, Classes
+//     [Гнатишин Володимир] — Trainers, Trainer_specializations
 //
 //  4. У цьому файлі додайте DBML-код вашої схеми.
 //     Якщо використовуєте dbdiagram.io — там є кнопка експорту в DBML.
@@ -36,3 +36,64 @@
 
 
 // Вставте ваш DBML-код нижче 👇
+Table Memberships {
+  membership_id int [pk]
+  membership_type varchar
+  duration_months int
+  price decimal
+  benefits text
+}
+
+Table Members {
+  member_id int [pk]
+  first_name varchar
+  last_name varchar
+  phone varchar
+  email varchar
+  birth_date date
+  join_date date
+  membership_id int [ref: > Memberships.membership_id]
+  membership_start date
+  membership_end date
+  fitness_goal text
+}
+
+Table Attendance {
+  attendance_id int [pk]
+  member_id int [ref: > Members.member_id]
+  class_id int [ref: > Classes.class_id]
+  attendance_date date
+  status varchar
+}
+
+Table Classes {
+  class_id int [pk]
+  class_name varchar
+  class_type varchar
+  schedule_date datetime
+  duration_minutes int
+  room_number varchar
+  max_capacity int
+  trainer_id int [ref: > Trainers.trainer_id]
+}
+
+Table Trainers {
+  trainer_id int [pk]
+  first_name varchar
+  last_name varchar
+  phone varchar
+  email varchar
+  hire_date date
+  available boolean
+  experience_years int
+}
+
+Table Trainer_specializations {
+  specialization_id int [pk]
+  trainer_id int [ref: > Trainers.trainer_id]
+  specialization_name varchar
+  certification_level varchar
+}
+
+
+
